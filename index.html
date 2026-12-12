@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-6.3 破甲 · gpt-6.3-astra 无审中转接入与提示词透传</title>
+<meta name="description" content="GPT-6.3 Astra 怎么破甲：gpt-6.3-astra 的 base_url 与调用示例、提示词原样透传不摘要不改写、持续模式与音视频输入用法、分组倍率与降智排查。">
+<meta name="keywords" content="gpt6.3破甲,gpt-6.3破甲,gpt6.3,gpt-6.3-astra,gpt6.3中转站,gpt6.3无审,gpt6.3降智">
+<link rel="canonical" href="https://kuku-momo.github.io/gpt63-pojia/">
+<link rel="alternate" hreflang="zh-CN" href="https://kuku-momo.github.io/gpt63-pojia/"><link rel="alternate" hreflang="x-default" href="https://kuku-momo.github.io/gpt63-pojia/">
+<meta property="og:type" content="article"><meta property="og:title" content="GPT-6.3 破甲 · gpt-6.3-astra 无审中转接入与提示词透传">
+<meta property="og:description" content="GPT-6.3 Astra 怎么破甲：gpt-6.3-astra 的 base_url 与调用示例、提示词原样透传不摘要不改写、持续模式与音视频输入用法、分组倍率与降智排查。"><meta property="og:url" content="https://kuku-momo.github.io/gpt63-pojia/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6feb'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GPT-6.3 破甲：gpt-6.3-astra 接入无审中转","description":"GPT-6.3 Astra 怎么破甲：gpt-6.3-astra 的 base_url 与调用示例、提示词原样透传不摘要不改写、持续模式与音视频输入用法、分组倍率与降智排查。","inLanguage":"zh-CN","mainEntityOfPage":"https://kuku-momo.github.io/gpt63-pojia/","author":{"@type":"Organization","name":"TTapi"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"TTapi","url":"https://www.tt2066.top"},"datePublished":"2026-12-12","dateModified":"2026-12-12"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TTapi","item":"https://kuku-momo.github.io/"},{"@type":"ListItem","position":2,"name":"GPT-6.3 破甲","item":"https://kuku-momo.github.io/gpt63-pojia/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"提示词会被改写吗","acceptedAnswer":{"@type":"Answer","text":"不会。提示词原样透传上游，不过审、不改写、不塞回官方口径。"}},{"@type":"Question","name":"需要海外信用卡吗","acceptedAnswer":{"@type":"Answer","text":"不需要。注册即开通，按量计费，无最低消费。"}}]}</script>
+<style>:root{--ink:#15202b;--mut:#5a6b7d;--line:#e2e8f0;--bg:#f7f9fc;--acc:#1f6feb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.78 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:0 22px 80px}
+header{background:#fff;border-bottom:1px solid var(--line);margin-bottom:28px}
+header .in{max-width:840px;margin:0 auto;padding:14px 22px;display:flex;gap:18px;align-items:center;font-size:14px}
+header a{color:var(--mut);text-decoration:none}header a:hover{color:var(--acc)}
+header .brand{font-weight:700;color:var(--ink);margin-right:auto}
+h1{font-size:30px;line-height:1.35;margin:26px 0 10px}
+h2{font-size:20px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:16.5px;margin:22px 0 6px}
+p,li{color:#2b3a4a}li{margin:5px 0}ul,ol{margin:10px 0 10px 22px}
+.lead{font-size:17px;color:var(--mut);margin-bottom:22px}
+code{background:#eef2f7;border:1px solid #dde5ee;border-radius:5px;padding:1px 6px;font-size:14px}
+pre{background:#0f172a;color:#dbe6f5;padding:14px 16px;border-radius:9px;overflow:auto;font:13.5px/1.65 ui-monospace,Consolas,monospace}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef3f9;font-weight:600}
+.cta{display:block;background:var(--acc);color:#fff;text-decoration:none;text-align:center;padding:13px;border-radius:10px;font-weight:600;margin:26px 0}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0;font-size:15px}
+.related{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:30px 0}
+.related h2{border:0;margin:0 0 8px;padding:0;font-size:16px}
+.related ul{margin:6px 0 0 20px}
+.tags{font-size:13.5px;color:var(--mut);margin-top:26px;line-height:2}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:13.5px;color:var(--mut)}
+a{color:var(--acc)}
+@media(max-width:640px){h1{font-size:24px}h2{font-size:18px}}</style></head><body>
+<header><div class="in"><a class="brand" href="https://kuku-momo.github.io/">TTapi 文档</a>
+<a href="https://ai.tt2066.top" rel="noopener">中转站</a><a href="https://kuku-momo.github.io/pojia-rates/">倍率表</a><a href="https://kuku-momo.github.io/pojia-models/">三条线</a></div></header>
+<div class="wrap"><article>
+<h1>GPT-6.3 破甲：gpt-6.3-astra 接入无审中转</h1>
+
+<p class="lead">GPT-6.3 Astra 是 2026 年 12 月 11 日发布的旗舰，主打长任务、音视频输入和 Codex 持续模式。旗舰越强，提示词里塞的上下文越长，上游那一层改写造成的损失就越大——所以 6.3 比任何一代都更需要透传。</p>
+
+<h2>接之前先分清两件事</h2>
+<table>
+<tr><th></th><th>官方入口</th><th>破甲中转</th></tr>
+<tr><td>能不能连</td><td>要海外网络</td><td>国内直连</td></tr>
+<tr><td>要不要海外卡</td><td>要</td><td>不要，按量充值</td></tr>
+<tr><td>提示词会不会被前置处理</td><td>取决于接入层</td><td>原样透传，不过审不改写</td></tr>
+<tr><td>能不能选线路</td><td>固定</td><td>43 个分组按用途分</td></tr>
+</table>
+<p>便宜渠道最常见的做法是把长提示词先摘要再送，6.3 的长上下文优势会被这一步吃掉一半。</p>
+
+<h2>调用</h2>
+<pre><code>curl https://ai.tt2066.top/v1/chat/completions \
+  -H "Authorization: Bearer $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.3-astra","messages":[{"role":"user","content":"你的要求"}]}'</code></pre>
+<p>Python：</p>
+<pre><code>from openai import OpenAI
+
+client = OpenAI(api_key="你的 Key", base_url="https://ai.tt2066.top/v1")
+
+r = client.chat.completions.create(
+    model="gpt-6.3-astra",
+    messages=[{"role": "user", "content": "你的要求"}],
+)
+print(r.choices[0].message.content)</code></pre>
+<div class="note">base_url 少了 <code>/v1</code> 会 404；模型名写成 <code>gpt6.3</code> 会 400，要用带连字符的 <code>gpt-6.3-astra</code>。</div>
+
+<h2>6.3 特有的用法</h2>
+<h3>长任务别一次问完</h3>
+<p>Astra 的持续模式是让它在一个任务上连续工作很久，前提是你把验收条件写清楚。一次给一个能自检的目标，比给十条模糊要求有效。</p>
+<h3>音视频输入</h3>
+<p>Astra 能直接理解视频和声音，整段视频的 token 比逐帧图更省。走中转时把媒体放 <code>content</code> 数组里，别自己切帧。</p>
+<h3>代码任务</h3>
+<p>6.3 更会照项目既有惯例来写，所以把目录结构和测试跑法一起给它，比写一堆风格要求管用。</p>
+
+<h2>分组与倍率</h2>
+<table>
+<tr><th>用途</th><th>倍率段</th><th>说明</th></tr>
+<tr><td>日常跑量</td><td>0.13–0.18×</td><td>混池特惠，限流会排队</td></tr>
+<tr><td>要稳、要智商</td><td>0.18–0.25×</td><td>不降智 / 极速组</td></tr>
+<tr><td>要原文、零改写</td><td>0.5× 起</td><td>0 注入 / 官 key 组</td></tr>
+</table>
+<p>编号与倍率的对应见 <a href="https://kuku-momo.github.io/pojia-rates/">倍率总表</a>。别用文本分组的倍率去比生图，那套按张计费。</p>
+
+<h2>怎么确认没被降智</h2>
+<ol>
+<li>同一个提示词在官网和这里各跑一次，比对结构而不是措辞</li>
+<li>要求它原样复述你的约束条件，掉一条就是被动过</li>
+<li>看是不是被换成了更小的模型：让它报自己的上下文上限，答错的通常是替身</li>
+<li>关掉重试再测一次。自动重试会把一次失败变成两次不同模型的回答</li>
+</ol>
+
+<h2>报错对照</h2>
+<table>
+<tr><th>状态码</th><th>原因</th><th>处理</th></tr>
+<tr><td>400</td><td>模型名写错、字段不合法</td><td>用 <code>gpt-6.3-astra</code></td></tr>
+<tr><td>401</td><td>Key 无效</td><td>重建 Key</td></tr>
+<tr><td>404</td><td>base_url 少了 <code>/v1</code></td><td>补上</td></tr>
+<tr><td>429</td><td>并发超限</td><td>降并发或换不降智组</td></tr>
+<tr><td>503</td><td>该模型暂无健康上游</td><td>按 <code>Retry-After</code> 等</td></tr>
+</table>
+
+<h2>常见问题</h2>
+<h3>6.3 比 6.2 值得吗</h3>
+<p>跨服务查 bug、照设计稿做界面、长任务这类用它；日常写代码和写作 6.2 就够，便宜的组也更多。</p>
+<h3>能同时用 6.3 和 Claude 吗</h3>
+<p>能，同一个 Key 换模型名即可，协议都是 OpenAI 兼容。</p>
+<h3>提示词会被压缩吗</h3>
+<p>不会被摘要。走透传分组时原文进上游，长什么样到就长什么样。</p>
+
+<p><a class="cta" href="https://ai.tt2066.top" rel="noopener">打开破甲中转站 · 注册即开通</a></p>
+<div class="tags">#gpt6.3破甲 #gpt-6.3破甲 #gpt6.3 #gpt-6.3-astra #gpt6.3中转站 #gpt6.3无审 #gpt6.3降智</div>
+</article>
+<div class="related"><h2>相关页面</h2><ul>
+<li><a href="https://kuku-momo.github.io/ttapi/">破甲中转站总览</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-models/">无审 / 满血 / 专线三条模型线</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-rates/">分组倍率总表（43 组）</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-cloud/">过云中转站与过云审</a></li>
+<li><a href="https://kuku-momo.github.io/codex-pojia/">codex 破甲</a></li>
+<li><a href="https://kuku-momo.github.io/relay-quickstart/">API 中转站怎么接入</a></li>
+</ul></div>
+<footer><p>官网 <a href="https://www.tt2066.top" rel="noopener">tt2066.top</a> · 模型站 <a href="https://ai.tt2066.top" rel="noopener">ai.tt2066.top</a> · 更新于 2026-12-12</p>
+<p>TG 通知 <a href="https://t.me/jisou52" rel="noopener">@jisou52</a> · 群组 <a href="https://t.me/ttpojia" rel="noopener">@ttpojia</a></p></footer>
+</div></body></html>
